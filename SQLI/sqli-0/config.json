@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not include user input in an SQL query as plain text.",
+      "Pass query parameters using parameter binding feature."
+    ],
+    "pentester": [
+      "Check whether the application returns an SQL error when you use an apostrophe (') in the username field of the login form.",
+      "Try an SQL injection payload that will always make the logical condition true"
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "username: admin' OR 1=1 -- "
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{sql_injection_admin_vault_compromised_39112}"
+  }
+}

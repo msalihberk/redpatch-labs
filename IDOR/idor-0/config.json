@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not rely solely on user-supplied IDs (e.g., from URL or request parameters) to retrieve sensitive records.",
+      "Always cross-check the requested resource ID against the currently authenticated session user's ID."
+    ],
+    "pentester": [
+      "Observe the API request sent when fetching your own user profile (e.g., user_id=2).",
+      "Try changing the user_id parameter to 1 or other integers to access unauthorized sensitive profile data."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "Change request payload/parameter from user_id=2 to user_id=1"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{idor_admin_vault_compromised_98123}"
+  }
+}

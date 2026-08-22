@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not pass raw user input directly to shell execution functions.",
+      "Use safe alternatives or validate/sanitize input against a strict allowlist."
+    ],
+    "pentester": [
+      "Check how the input is handled in the ping command execution.",
+      "Try appending command separators like ';' or '&&' followed by a system command."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "127.0.0.1 && cat /app/flag.txt"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{command_injection_rce_compromised_77481}"
+  }
+}
