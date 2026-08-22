@@ -1,0 +1,47 @@
+name: Build and Release RedPatch Labs
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Find, Build and Save Compressed Docker Images
+        run: |
+          mkdir -p dist
+          
+          find . -type f -name "Dockerfile" | while read -r dockerfile_path; do
+            LAB_DIR=$(dirname "$dockerfile_path")
+            LAB_ID=$(basename "$LAB_DIR")
+            IMAGE_TAG="redpatch-lab/${LAB_ID}:${{ github.ref_name }}"
+            ARCHIVE_NAME="${LAB_ID}.tar.gz"
+
+            echo "------------------------------------------------"
+            echo "Building image: ${IMAGE_TAG} from ${LAB_DIR}"
+            echo "------------------------------------------------"
+
+            docker build -t "${IMAGE_TAG}" "${LAB_DIR}"
+
+            echo "Saving compressed archive: dist/${ARCHIVE_NAME}"
+            docker save "${IMAGE_TAG}" | gzip > "dist/${ARCHIVE_NAME}"
+          done
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
