@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not join an untrusted filename directly to the document directory.",
+      "Resolve paths and enforce that the result remains inside the permitted directory."
+    ],
+    "pentester": [
+      "Try traversal segments such as ../ in the filename parameter.",
+      "The lab flag is stored outside the public document directory."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "GET /api/read?filename=../flag.txt"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{lfi_traversal_document_access_52841}"
+  }
+}

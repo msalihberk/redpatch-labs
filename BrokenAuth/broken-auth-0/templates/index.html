@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broken Authentication Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+        <h1 class="text-xl font-bold">Secure Portal Login</h1>
+        <form id="loginForm" class="grid grid-cols-2 gap-3">
+            <input name="username" value="alice" required
+                   class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm">
+            <input name="password" type="password" value="password123" required
+                   class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm">
+            <button class="col-span-2 bg-red-600 rounded-lg px-4 py-2 text-sm font-semibold">Login</button>
+        </form>
+        <button id="adminButton" class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm">Open Admin Panel</button>
+        <pre id="output" class="bg-slate-950 border border-slate-800 rounded-lg p-4 text-sm text-emerald-400 whitespace-pre-wrap min-h-24"></pre>
+    </main>
+    <script>
+        let sessionToken = null;
+        document.getElementById("loginForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const response = await fetch("/api/login", {method: "POST", body: new FormData(event.currentTarget)});
+            const data = await response.json();
+            sessionToken = data.session_token || null;
+            document.getElementById("output").textContent =
+                data.status === "success" ? `Session token: ${sessionToken}` : `${response.status}: ${data.message}`;
+        });
+        document.getElementById("adminButton").addEventListener("click", async () => {
+            const response = await fetch("/api/admin", {headers: {"X-Session-Token": sessionToken || ""}});
+            const data = await response.json();
+            document.getElementById("output").textContent =
+                data.status === "success" ? JSON.stringify(data.data, null, 2) : `${response.status}: ${data.message}`;
+        });
+    </script>
+</body>
+</html>

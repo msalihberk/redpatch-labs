@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not allow the server to request arbitrary URLs.",
+      "Restrict schemes and resolved hosts to an explicit allowlist."
+    ],
+    "pentester": [
+      "Try a loopback URL for the internal admin service.",
+      "The internal service is exposed under /api/internal/admin."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "http://127.0.0.1:5000/api/internal/admin"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{ssrf_internal_admin_metadata_64392}"
+  }
+}

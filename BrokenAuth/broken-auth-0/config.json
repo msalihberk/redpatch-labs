@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not use a username directly as an authentication token.",
+      "Sign session tokens server-side and validate them before granting admin access."
+    ],
+    "pentester": [
+      "Log in as the normal user.",
+      "Replace or forge the session token with the admin identity."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "X-Session-Token: admin"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{broken_auth_predictable_session_72415}"
+  }
+}
