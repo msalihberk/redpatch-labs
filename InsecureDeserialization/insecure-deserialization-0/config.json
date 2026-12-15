@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not deserialize native objects from untrusted input.",
+      "Prefer data-only formats such as JSON and validate fields with a strict schema."
+    ],
+    "pentester": [
+      "Submit a base64-encoded pickle payload.",
+      "Use a gadget that evaluates a read operation for /app/flag.txt."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "base64 encode a pickle that calls eval(\"open('/app/flag.txt').read()\")"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{insecure_deserialization_gadget_85162}"
+  }
+}

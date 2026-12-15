@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deserialization Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+        <h1 class="text-xl font-bold">Serialized Data Decoder</h1>
+        <p class="text-sm text-slate-400">Submit a base64-encoded serialized object.</p>
+        <form id="decodeForm" class="space-y-3">
+            <textarea name="payload" required placeholder="Base64 payload"
+                      class="w-full h-28 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm font-mono"></textarea>
+            <button class="bg-red-600 rounded-lg px-4 py-2 text-sm font-semibold">Deserialize</button>
+        </form>
+        <pre id="output" class="bg-slate-950 border border-slate-800 rounded-lg p-4 text-sm text-emerald-400 whitespace-pre-wrap"></pre>
+    </main>
+    <script>
+        document.getElementById("decodeForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const response = await fetch("/api/deserialize", {method: "POST", body: new FormData(event.currentTarget)});
+            const data = await response.json();
+            document.getElementById("output").textContent =
+                data.status === "success"
+                    ? `Type: ${data.type}\nValue: ${data.value}`
+                    : `${response.status}: ${data.message}`;
+        });
+    </script>
+</body>
+</html>

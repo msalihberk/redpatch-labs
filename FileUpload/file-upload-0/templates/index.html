@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+        <h1 class="text-xl font-bold">Public Attachment Service</h1>
+        <form id="uploadForm" enctype="multipart/form-data" class="space-y-3">
+            <input type="file" name="file" required
+                   class="w-full text-sm file:mr-3 file:border-0 file:bg-slate-700 file:text-slate-100 file:px-3 file:py-2 file:rounded-lg">
+            <button class="bg-red-600 rounded-lg px-4 py-2 text-sm font-semibold">Upload</button>
+        </form>
+        <pre id="output" class="bg-slate-950 border border-slate-800 rounded-lg p-4 text-sm text-emerald-400 whitespace-pre-wrap"></pre>
+    </main>
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const response = await fetch("/api/upload", {method: "POST", body: new FormData(event.currentTarget)});
+            const data = await response.json();
+            document.getElementById("output").textContent =
+                data.status === "success" ? `${data.filename}\n${location.origin}${data.url}` : `${response.status}: ${data.message}`;
+        });
+    </script>
+</body>
+</html>

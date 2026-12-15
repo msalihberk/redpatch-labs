@@ -1,0 +1,22 @@
+{
+  "hints": {
+    "target_snippet.py": [
+      "Do not trust the client-provided filename or extension.",
+      "Generate a server-side name and validate content type and extension."
+    ],
+    "pentester": [
+      "Upload an HTML file containing a browser-readable payload.",
+      "Retrieve the uploaded file from /uploads and inspect the lab flag."
+    ]
+  },
+  "solutions": {
+    "solution_snippet.py": "codes/solutions/solution_snippet.py",
+    "pentester": "Upload malicious.html containing redpatch{insecure_upload_webshell_31976}"
+  },
+  "targets": {
+    "target_snippet.py": "codes/vulnerables/target_snippet.py"
+  },
+  "flags": {
+    "flag_1": "redpatch{insecure_upload_webshell_31976}"
+  }
+}
