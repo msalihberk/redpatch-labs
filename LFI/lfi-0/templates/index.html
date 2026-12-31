@@ -21,7 +21,7 @@
         document.getElementById("readForm").addEventListener("submit", async (event) => {
             event.preventDefault();
             const filename = document.getElementById("filename").value;
-            const response = await fetch(`/api/read?filename=${encodeURIComponent(filename)}`);
+            const response = await fetch(`api/read?filename=${encodeURIComponent(filename)}`);
             const data = await response.json();
             document.getElementById("output").textContent =
                 data.status === "success" ? data.content : `${response.status}: ${data.message}`;

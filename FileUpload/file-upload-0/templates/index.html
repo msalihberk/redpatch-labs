@@ -19,7 +19,7 @@
     <script>
         document.getElementById("uploadForm").addEventListener("submit", async (event) => {
             event.preventDefault();
-            const response = await fetch("/api/upload", {method: "POST", body: new FormData(event.currentTarget)});
+            const response = await fetch("api/upload", {method: "POST", body: new FormData(event.currentTarget)});
             const data = await response.json();
             document.getElementById("output").textContent =
                 data.status === "success" ? `${data.filename}\n${location.origin}${data.url}` : `${response.status}: ${data.message}`;

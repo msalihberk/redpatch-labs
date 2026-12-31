@@ -23,14 +23,14 @@
         let sessionToken = null;
         document.getElementById("loginForm").addEventListener("submit", async (event) => {
             event.preventDefault();
-            const response = await fetch("/api/login", {method: "POST", body: new FormData(event.currentTarget)});
+            const response = await fetch("api/login", {method: "POST", body: new FormData(event.currentTarget)});
             const data = await response.json();
             sessionToken = data.session_token || null;
             document.getElementById("output").textContent =
                 data.status === "success" ? `Session token: ${sessionToken}` : `${response.status}: ${data.message}`;
         });
         document.getElementById("adminButton").addEventListener("click", async () => {
-            const response = await fetch("/api/admin", {headers: {"X-Session-Token": sessionToken || ""}});
+            const response = await fetch("api/admin", {headers: {"X-Session-Token": sessionToken || ""}});
             const data = await response.json();
             document.getElementById("output").textContent =
                 data.status === "success" ? JSON.stringify(data.data, null, 2) : `${response.status}: ${data.message}`;

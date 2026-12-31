@@ -36,7 +36,7 @@
             event.preventDefault();
 
             const form = new FormData(event.currentTarget);
-            const response = await fetch("/api/comments", {method: "POST", body: form});
+            const response = await fetch("api/comments", {method: "POST", body: form});
             const data = await response.json();
             if (!response.ok) {
                 alert(data.message || "Could not post comment.");

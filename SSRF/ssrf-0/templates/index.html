@@ -20,7 +20,7 @@
     <script>
         document.getElementById("fetchForm").addEventListener("submit", async (event) => {
             event.preventDefault();
-            const response = await fetch("/api/fetch", {method: "POST", body: new FormData(event.currentTarget)});
+            const response = await fetch("api/fetch", {method: "POST", body: new FormData(event.currentTarget)});
             const data = await response.json();
             document.getElementById("output").textContent =
                 data.status === "success"
